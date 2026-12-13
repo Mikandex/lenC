@@ -25,16 +25,6 @@ app.Get("/", () => Results.Ok(new { message = "Hello from LenC" }))
 app.Run("http://localhost:8005");
 ```
 
-## Student and course CRUD example
-
-Run the included example API on port 8005:
-
-```bash
-dotnet run --project samples/SchoolApi/SchoolApi.csproj
-```
-
-It exposes list, read, create, update, and delete endpoints at `/students` and `/courses`. The sample data is held in memory and resets when the process restarts. This sample is an API using LenC; it is not included in the LenC NuGet package.
-
 ## Local package testing
 
 Build and pack the library:
