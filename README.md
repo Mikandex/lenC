@@ -8,6 +8,38 @@ LenC is a small fluent routing layer over ASP.NET Core Minimal APIs. ASP.NET Cor
 
 ## Install
 
+### Download the source from GitHub
+
+Clone LenC, then add its project to your application as a project reference:
+
+```bash
+git clone https://github.com/Mikandex/lenC.git
+dotnet add path/to/YourApi.csproj reference ./lenC/LenC/LenC.csproj
+```
+
+For example, if your API project is in the current directory:
+
+```bash
+git clone https://github.com/Mikandex/lenC.git
+dotnet add YourApi.csproj reference ./lenC/LenC/LenC.csproj
+```
+
+Then use `LenCApp` in your app's `Program.cs`:
+
+```csharp
+using LenC;
+
+var app = LenCApp.Create();
+app.Get("/", () => Results.Ok(new { message = "Hello from LenC" }));
+app.Run("http://localhost:8005");
+```
+
+The GitHub source requires the .NET 10 SDK. To update it later, run `git -C lenC pull` from the folder containing the clone.
+
+### Install from NuGet
+
+After a release is published to NuGet.org, install the package with:
+
 ```bash
 dotnet add package LenC
 ```
