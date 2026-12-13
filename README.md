@@ -10,18 +10,21 @@ LenC is a small fluent routing layer over ASP.NET Core Minimal APIs. ASP.NET Cor
 
 ### Download the source from GitHub
 
-Clone LenC, then add its project to your application as a project reference:
+Clone LenC, build and install its CLI from the local source, then create a project:
 
 ```bash
 git clone https://github.com/Mikandex/lenC.git
-dotnet add path/to/YourApi.csproj reference ./lenC/LenC/LenC.csproj
+cd lenC
+dotnet pack LenC.Tool/LenC.Tool.csproj --configuration Release --output ./artifacts
+dotnet tool install --global LenC.Tool --version 0.1.0 --add-source ./artifacts
+lenc startproject Projects
 ```
 
-For example, if your API project is in the current directory:
+`lenc startproject Projects` creates a `Projects` web API project and automatically adds a project reference to the cloned `LenC/LenC.csproj`. Then run it:
 
 ```bash
-git clone https://github.com/Mikandex/lenC.git
-dotnet add YourApi.csproj reference ./lenC/LenC/LenC.csproj
+cd Projects
+dotnet run
 ```
 
 Then use `LenCApp` in your app's `Program.cs`:
@@ -34,7 +37,7 @@ app.Get("/", () => Results.Ok(new { message = "Hello from LenC" }));
 app.Run("http://localhost:8005");
 ```
 
-The GitHub source requires the .NET 10 SDK. To update it later, run `git -C lenC pull` from the folder containing the clone.
+The GitHub source and CLI require the .NET 10 SDK. To update the source later, run `git pull` from the `lenC` folder, then rebuild and reinstall the tool.
 
 ### Install from NuGet
 
@@ -82,7 +85,7 @@ dotnet add package LenC --version 0.1.0 --source /absolute/path/to/LenC/artifact
    git push origin v0.1.0
    ```
 
-The workflow at `.github/workflows/build.yml` builds and publishes the package. NuGet OIDC login supplies a short-lived API key to the push step. Package ID and description are in `LenC/LenC.csproj`; increment its version before each release. The workflow derives the published version from the pushed `v*` tag.
+The workflow at `.github/workflows/build.yml` builds and publishes both the `LenC` framework and `LenC.Tool` CLI packages. NuGet OIDC login supplies a short-lived API key to the push step. Package metadata is in each project's `.csproj`; the workflow derives both published versions from the pushed `v*` tag.
 
 Handlers use ASP.NET Core's normal parameter binding and result types. You can configure services and middleware through `Create` and `Use`:
 
