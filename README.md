@@ -41,8 +41,8 @@ dotnet add package LenC --version 0.1.0 --source /absolute/path/to/LenC/artifact
 
 ## Publish to NuGet.org
 
-1. Create a NuGet.org API key with package push permission.
-2. In GitHub, open **Settings → Secrets and variables → Actions** and add a repository secret named `NUGET_API_KEY`.
+1. Configure NuGet.org trusted publishing for this GitHub repository and workflow, following NuGet's trusted publisher setup.
+2. In GitHub, open **Settings → Secrets and variables → Actions** and add `NUGET_USER` with your nuget.org profile username (not your email).
 3. Push a version tag matching the package version, for example:
 
    ```bash
@@ -50,7 +50,7 @@ dotnet add package LenC --version 0.1.0 --source /absolute/path/to/LenC/artifact
    git push origin v0.1.0
    ```
 
-The workflow at `.github/workflows/build.yml` builds and publishes the package. Package ID and description are in `LenC/LenC.csproj`; increment its version before each release. The workflow derives the published version from the pushed `v*` tag.
+The workflow at `.github/workflows/build.yml` builds and publishes the package. NuGet OIDC login supplies a short-lived API key to the push step. Package ID and description are in `LenC/LenC.csproj`; increment its version before each release. The workflow derives the published version from the pushed `v*` tag.
 
 Handlers use ASP.NET Core's normal parameter binding and result types. You can configure services and middleware through `Create` and `Use`:
 
