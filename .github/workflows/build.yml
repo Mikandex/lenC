@@ -1,0 +1,52 @@
+name: Build and publish LenC
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Find project
+        id: project
+        shell: bash
+        run: |
+          project=LenC/LenC.csproj
+          if [ -z "$project" ]; then
+            echo 'No .csproj found. Add the LenC library project before publishing.' >&2
+            exit 1
+          fi
+          echo "path=$project" >> "$GITHUB_OUTPUT"
+
+      - name: Set package version from tag
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "PACKAGE_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+            echo "PACKAGE_VERSION=0.1.0" >> "$GITHUB_ENV"
+          fi
+
+      - name: Restore and build
+        run: dotnet build "${{ steps.project.outputs.path }}" --configuration Release
+
+      - name: Pack NuGet package
+        run: dotnet pack "${{ steps.project.outputs.path }}" --configuration Release --output ./artifacts -p:Version="$PACKAGE_VERSION"
+
+      - name: Publish to NuGet.org
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: dotnet nuget push "./artifacts/*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
