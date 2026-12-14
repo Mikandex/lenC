@@ -7,7 +7,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>lenora</ToolCommandName>
     <PackageId>LenC.Tool</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Mikandex</Authors>
     <Description>Command line tools for the LenC API framework.</Description>
     <PackageTags>LenC;CLI;dotnet-tool</PackageTags>

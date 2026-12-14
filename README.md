@@ -16,7 +16,7 @@ Clone LenC, build and install its CLI from the local source, then create a proje
 git clone https://github.com/Mikandex/lenC.git
 cd lenC
 dotnet pack LenC.Tool/LenC.Tool.csproj --configuration Release --output ./artifacts
-dotnet tool install --global LenC.Tool --version 0.1.0 --add-source ./artifacts
+dotnet tool install --global LenC.Tool --version 0.1.1 --add-source ./artifacts
 lenora startproject Student
 ```
 
