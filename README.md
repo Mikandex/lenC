@@ -17,17 +17,19 @@ git clone https://github.com/Mikandex/lenC.git
 cd lenC
 dotnet pack LenC.Tool/LenC.Tool.csproj --configuration Release --output ./artifacts
 dotnet tool install --global LenC.Tool --version 0.1.0 --add-source ./artifacts
-lenc startproject Student
+lenora startproject Student
 ```
 
-Run the command while your working directory is the LenC clone. It creates the API project as a sibling folder, keeping application code outside the framework repository. For example, `lenc startproject Student` creates `Student/` with `Models/Student.cs`, create/update DTOs, `Routes/StudentRoutes.cs`, `Services/StudentService.cs`, `Program.cs`, settings files, and a project reference to the cloned framework. The starter service uses in-memory storage.
+Run the command while your working directory is the LenC clone. It creates the API project as a sibling folder, keeping application code outside the framework repository. For example, `lenora startproject Student` creates `Student/` with `Models/Student.cs`, create/update DTOs, `Routes/StudentRoutes.cs`, `Services/StudentService.cs`, `Program.cs`, settings files, and a project reference to the cloned framework. The starter service uses in-memory storage.
 
 Then run the API:
 
 ```bash
 cd ../Student
-dotnet run
+lenora run
 ```
+
+`lenora run` runs `dotnet run` for the current project. You can pass additional `dotnet run` options after `run`.
 
 Then use `LenCApp` in your app's `Program.cs`:
 

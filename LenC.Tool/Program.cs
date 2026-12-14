@@ -3,13 +3,20 @@ using System.Text;
 
 if (args.Length == 0 || args[0] is "help" or "--help" or "-h")
 {
-    Console.WriteLine("LenC CLI\n\nUsage:\n  lenc startproject <ProjectName>\n\nRun startproject from inside a cloned LenC repository.");
+    Console.WriteLine("Lenora CLI\n\nUsage:\n  lenora startproject <ProjectName>\n  lenora run [dotnet run options]\n\nRun startproject from inside a cloned LenC repository. Run starts the current .NET project.");
+    return;
+}
+
+if (args[0] == "run")
+{
+    var dotnetArguments = new[] { "run" }.Concat(args.Skip(1)).ToArray();
+    if (!await RunDotnet(dotnetArguments)) Environment.ExitCode = 1;
     return;
 }
 
 if (args[0] != "startproject" || args.Length != 2)
 {
-    Console.Error.WriteLine("Usage: lenc startproject <ProjectName>");
+    Console.Error.WriteLine("Usage: lenora startproject <ProjectName> | lenora run [dotnet run options]");
     Environment.ExitCode = 2;
     return;
 }
@@ -213,7 +220,7 @@ await WriteScaffoldFile(projectDirectory, "Properties/launchSettings.json", """
 
 Console.WriteLine($"Created {name} outside the LenC repository with an automatic project reference to LenC.");
 Console.WriteLine($"Includes Models, Dtos, Routes, Services, Program.cs, appsettings.json, and appsettings.Development.json.");
-Console.WriteLine($"Run it with: cd {Path.GetRelativePath(Directory.GetCurrentDirectory(), projectDirectory)} && dotnet run");
+Console.WriteLine($"Run it with: cd {Path.GetRelativePath(Directory.GetCurrentDirectory(), projectDirectory)} && lenora run");
 
 static string? FindLenCRepository(string start)
 {

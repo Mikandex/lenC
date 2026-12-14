@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackAsTool>true</PackAsTool>
-    <ToolCommandName>lenc</ToolCommandName>
+    <ToolCommandName>lenora</ToolCommandName>
     <PackageId>LenC.Tool</PackageId>
     <Version>0.1.0</Version>
     <Authors>Mikandex</Authors>
